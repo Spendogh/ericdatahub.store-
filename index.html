@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftBundle - Premium Data Services</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- GLOBAL VARIABLES & THEME --- */
+        :root {
+            /* Light Theme (Default) */
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-nav: rgba(255, 255, 255, 0.9);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #f59e0b;
+            
+            --mtn: #ffcc00;
+            --voda: #e60000;
+            --tigo: #0033cc;
+            
+            --sidebar-width: 260px;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --bg-nav: rgba(30, 41, 59, 0.9);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary: #3b82f6;
+            --primary-dark: #60a5fa;
+        }
+
+        * { box-sizing: border-box; transition: background-color 0.3s, color 0.3s; }
+        
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+        .btn:active { transform: scale(0.98); }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        
+        .btn-outline { 
+            background: transparent; 
+            border: 2px solid var(--primary); 
+            color: var(--primary); 
+        }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 120px 5% 60px;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- PRICING SECTION --- */
+        .pricing-section {
+            padding: 60px 5%;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-title p { color: var(--text-muted); }
+
+        .network-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: var(--text-main);
+            color: var(--bg-body);
+            border-color: var(--text-main);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .price-card.featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .pkg-name { font-size: 1.1rem; color: var(--text-muted); font-weight: 600; }
+        .pkg-price { font-size: 2.5rem; font-weight: 800; margin: 15px 0; color: var(--text-main); }
+        .pkg-price span { font-size: 1rem; font-weight: 500; }
+        .pkg-validity { 
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--bg-body);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* --- FEATURES / ABOUT --- */
+        .features {
+            padding: 80px 5%;
+            background: var(--bg-card);
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .feature-item h3 { margin-bottom: 10px; }
+        .feature-item p { color: var(--text-muted); line-height: 1.6; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 60px 5% 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 { margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul { list-style: none; padding: 0; }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a { color: #94a3b8; text-decoration: none; }
+        .footer-col a:hover { color: white; }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+            color: #64748b;
+        }
+
+        /* --- MODALS --- */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        /* --- ADMIN / USER DASHBOARD STYLES (Extracted & Refined) --- */
+        .dashboard-container {
+            display: none; /* Hidden by default */
+            min-height: 100vh;
+            display: flex;
+            background: var(--bg-body);
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #0f172a;
+            color: white;
+            position: fixed;
+            height: 100%;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 { text-align: center; margin-bottom: 30px; }
+        .sidebar a {
+            padding: 15px 25px;
+            color: #94a3b8;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.2s;
+        }
+        .sidebar a:hover, .sidebar a.active { background: #1e293b; color: white; border-left: 3px solid var(--primary); }
+        .sidebar-logout { margin-top: auto; color: #ef4444 !important; }
+
+        .main-dash {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 30px;
+            display: none; /* Controlled by JS */
+        }
+        
+        .dash-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .d-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+        .d-card h3 { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+        .d-card .num { font-size: 1.8rem; font-weight: 700; margin: 10px 0; color: var(--text-main); }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        th { color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* Helpers */
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        
+        @media (max-width: 768px) {
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; } /* Simplified mobile nav */
+            .hero h1 { font-size: 2.5rem; }
+            .sidebar { width: 0; overflow: hidden; }
+            .main-dash { margin-left: 0; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- === PUBLIC WEBSITE === -->
+    <div id="public-app">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-layer-group"></i> SwiftBundle
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#pricing">Packages</a>
+                <a href="#about">Why Us</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-outline" onclick="openLoginModal()">Login</button>
+                <button class="btn btn-primary" onclick="scrollToPricing()">Buy Bundle</button>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <span style="background: #e0f2fe; color: #0284c7; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;">🚀 #1 Data Plug in Ghana</span>
+            <h1>Cheap & Fast Data Bundles<br>Delivered Instantly</h1>
+            <p>Stop paying full price. Get up to 50% off on MTN, Telecel, and AT data bundles. Non-expiry options available.</p>
+            <div style="display: flex; justify-content: center; gap: 15px;">
+                <button class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem;" onclick="scrollToPricing()">View Packages</button>
+                <button class="btn btn-outline" style="padding: 15px 40px; font-size: 1.1rem;">Check Balance</button>
+            </div>
+            <div style="margin-top: 40px; display: flex; justify-content: center; gap: 30px; opacity: 0.6;">
+                <i class="fas fa-shield-alt fa-2x"></i>
+                <i class="fas fa-bolt fa-2x"></i>
+                <i class="fas fa-headset fa-2x"></i>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="pricing-section" id="pricing">
+            <div class="section-title">
+                <h2>Choose Your Network</h2>
+                <p>Select a network to view our discounted packages</p>
+            </div>
+
+            <div class="network-tabs">
+                <button class="tab-btn active" onclick="filterNetwork('mtn')"><i class="fas fa-signal" style="color: var(--mtn);"></i> MTN</button>
+                <button class="tab-btn" onclick="filterNetwork('voda')"><i class="fas fa-satellite-dish" style="color: var(--voda);"></i> Telecel</button>
+                <button class="tab-btn" onclick="filterNetwork('tigo')"><i class="fas fa-broadcast-tower" style="color: var(--tigo);"></i> AT</button>
+                <button class="tab-btn" onclick="filterNetwork('night')"><i class="fas fa-moon" style="color: #6366f1;"></i> Night</button>
+                <button class="tab-btn" onclick="filterNetwork('corp')"><i class="fas fa-briefcase" style="color: #334155;"></i> Corporate</button>
+            </div>
+
+            <div class="pricing-grid" id="pricing-container">
+                <!-- JS will populate this -->
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features" id="about">
+            <div class="feature-item">
+                <i class="fas fa-clock"></i>
+                <h3>Instant Delivery</h3>
+                <p>Our system is automated. Receive your bundle within 1-5 minutes of payment confirmation.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-lock"></i>
+                <h3>Secure Payments</h3>
+                <p>Pay securely via MTN MoMo, Telecel Cash, or Card through Paystack & Flutterwave.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-wallet"></i>
+                <h3>Wallet System</h3>
+                <p>Create an account, fund your wallet, and buy data even faster without repeated payments.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>SwiftBundle</h4>
+                    <p>The most reliable data plug in Ghana. Cheap rates, fast delivery, 24/7 support.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Become an Agent</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fab fa-whatsapp"></i> 055-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@swiftbundle.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Accra, Ghana</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 SwiftBundle. All Rights Reserved.
+            </div>
+        </footer>
+
+        <a href="https://wa.me/233551234567" class="whatsapp-float" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- === DASHBOARD APP (Shared for Admin & User) === -->
+    <div id="dashboard-app" class="hidden">
+        <div class="sidebar">
+            <h2 id="dash-logo"><i class="fas fa-layer-group"></i> SwiftBundle</h2>
+            <div id="admin-links" class="hidden">
+                <a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#"><i class="fas fa-boxes"></i> Manage Bundles</a>
+                <a href="#"><i class="fas fa-shopping-cart"></i> Orders</a>
+                <a href="#"><i class="fas fa-users"></i> Users</a>
+                <a href="#"><i class="fas fa-wallet"></i> Payments</a>
+                <a href="#"><i class="fas fa-cog"></i> Settings</a>
+            </div>
+            <div id="user-links" class="hidden">
+                <a href="#" class="active"><i class="fas fa-home"></i> My Dashboard</a>
+                <a href="#" onclick="backToHome()"><i class="fas fa-plus-circle"></i> Buy New Bundle</a>
+                <a href="#"><i class="fas fa-history"></i> Order History</a>
+                <a href="#"><i class="fas fa-wallet"></i> Deposit Funds</a>
+                <a href="#"><i class="fas fa-user"></i> Profile</a>
+            </div>
+            <a href="#" class="sidebar-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+
+        <div class="main-dash" id="admin-view" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+                <h1>Admin Overview</h1>
+                <div class="user-profile">Admin <i class="fas fa-user-circle fa-lg"></i></div>
+            </div>
+            <div class="dash-card-grid">
+                <div class="d-card"><i class="fas fa-shopping-bag" style="color:var(--primary);"></i> <h3>Total Orders</h3><div class="num">1,240</div></div>
+                <div class="d-card"><i class="fas fa-money-bill-wave" style="color:var(--accent);"></i> <h3>Revenue</h3><div class="num">GH₵ 45k</div></div>
+                <div class="d-card"><i class="fas fa-users" style="color:var(--text-muted);"></i> <h3>Active Users</h3><div class="num">850</div></div>
+                <div class="d-card"><i class="fas fa-exclamation-circle" style="color:#ef4444;"></i> <h3>Pending</h3><div class="num">12</div></div>
+            </div>
+            <h3>Recent Orders</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead><tr><th>Order ID</th><th>User</th><th>Package</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr><td>#ORD-001</td><td>John Doe</td><td>MTN 10GB</td><td>GH₵ 25</td><td><span style="color:green">Completed</span></td><td><button class="btn btn-outline" style="padding:5px 10px;">View</button></td></tr>
+                        <tr><td>#ORD-002</td><td>Jane Smith</td><td>Voda 4GB</td><td>GH₵ 10</td><td><span style="color:orange">Pending</span></td><td><button class="btn btn-primary" style="padding:5px 10px;">Process</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="main-dash" id="user-view" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+                <h1>Welcome, User</h1>
+                <div class="user-profile">Wallet: <strong>GH₵ 45.00</strong> <i class="fas fa-wallet" style="color:var(--primary);"></i></div>
+            </div>
+            <div class="dash-card-grid">
+                <div class="d-card"><h3>My Bundles</h3><div class="num">12</div></div>
+                <div class="d-card"><h3>Total Spent</h3><div class="num">GH₵ 250</div></div>
+                <div class="d-card"><h3>Reward Points</h3><div class="num">150</div></div>
+            </div>
+            <div style="background:#e0f2fe; padding:20px; border-radius:10px; margin-bottom:30px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <h3 style="margin:0 0 5px 0; color:#0369a1;">Refer & Earn</h3>
+                    <p style="margin:0; color:#0c4a6e;">Share your link and get GH₵ 2 free credit.</p>
+                </div>
+                <button class="btn btn-primary">Copy Link</button>
+            </div>
+            <h3>My Recent Transactions</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead><tr><th>Date</th><th>Package</th><th>Phone</th><th>Amount</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>26 Nov 2025</td><td>MTN 5GB</td><td>0551234567</td><td>GH₵ 15</td><td>Completed</td></tr>
+                        <tr><td>20 Nov 2025</td><td>Night 5GB</td><td>0551234567</td><td>GH₵ 8</td><td>Completed</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- === LOGIN MODAL === -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('login-modal')">&times;</button>
+            <h2 style="text-align:center; margin-bottom:10px;">Welcome Back</h2>
+            <p style="text-align:center; color:var(--text-muted); margin-bottom:30px;">Login to your dashboard</p>
+            <form onsubmit="handleLogin(event)">
+                <div style="margin-bottom:20px;">
+                    <label style="display:block; margin-bottom:8px; font-weight:600;">Username</label>
+                    <input type="text" id="username" placeholder="user or admin" style="width:100%; padding:12px; border:1px solid var(--border-color); border-radius:8px; background:var(--bg-body); color:var(--text-main);" required>
+                </div>
+                <div style="margin-bottom:20px;">
+                    <label style="display:block; margin-bottom:8px; font-weight:600;">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" style="width:100%; padding:12px; border:1px solid var(--border-color); border-radius:8px; background:var(--bg-body); color:var(--text-main);" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; padding:15px;">Login</button>
+                <div style="margin-top:20px; font-size:0.85rem; background:#f1f5f9; padding:10px; border-radius:5px; color:#475569;">
+                    <strong>Demo Credentials:</strong><br>
+                    Admin: <code>admin</code> / <code>password12</code><br>
+                    User: <code>user</code> / <code>user123</code>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- === BUY BUNDLE MODAL === -->
+    <div id="buy-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('buy-modal')">&times;</button>
+            <h3 style="margin-bottom:20px;">Complete Purchase</h3>
+            <div style="background:var(--bg-body); padding:15px; border-radius:10px; margin-bottom:20px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                    <span style="color:var(--text-muted);">Package:</span>
+                    <strong id="modal-pkg-name">MTN 1GB</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="color:var(--text-muted);">Price:</span>
+                    <strong id="modal-pkg-price" style="color:var(--primary);">GH₵ 5.00</strong>
+                </div>
+            </div>
+            <form onsubmit="handlePurchase(event)">
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; margin-bottom:8px; font-size:0.9rem;">Beneficiary Number</label>
+                    <input type="tel" placeholder="055XXXXXXX" style="width:100%; padding:12px; border:1px solid var(--border-color); border-radius:8px;" required>
+                </div>
+                <div style="margin-bottom:20px;">
+                    <label style="display:block; margin-bottom:8px; font-size:0.9rem;">Payment Method</label>
+                    <select style="width:100%; padding:12px; border:1px solid var(--border-color); border-radius:8px;">
+                        <option>MTN Mobile Money</option>
+                        <option>Telecel Cash</option>
+                        <option>Pay with Card (Paystack)</option>
+                        <option>Pay from Wallet (Bal: GH₵ 0.00)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">Pay Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- === SUCCESS NOTIFICATION === -->
+    <div id="toast" style="position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:#10b981; color:white; padding:12px 24px; border-radius:50px; box-shadow:0 10px 15px rgba(0,0,0,0.1); opacity:0; pointer-events:none; transition:opacity 0.3s; z-index:3000;">
+        <i class="fas fa-check-circle"></i> Order placed successfully!
+    </div>
+
+    <script>
+        // --- DATA ---
+        const packages = {
+            mtn: [
+                { vol: '1GB', price: 5, valid: '24 hrs', featured: false },
+                { vol: '2GB', price: 8, valid: '3 days', featured: false },
+                { vol: '5GB', price: 15, valid: '7 days', featured: true },
+                { vol: '10GB', price: 25, valid: '30 days', featured: false },
+                { vol: '20GB', price: 48, valid: '30 days', featured: false },
+                { vol: 'Unlimited', price: 65, valid: '30 days', featured: false },
+            ],
+            voda: [
+                { vol: '1.5GB', price: 6, valid: '3 days', featured: false },
+                { vol: '4GB', price: 10, valid: '7 days', featured: true },
+                { vol: '8GB', price: 20, valid: '30 days', featured: false },
+                { vol: '15GB', price: 35, valid: '30 days', featured: false },
+            ],
+            tigo: [
+                { vol: '1GB', price: 4, valid: '24 hrs', featured: false },
+                { vol: '3GB', price: 10, valid: '7 days', featured: true },
+                { vol: '6GB', price: 18, valid: '30 days', featured: false },
+                { vol: 'Unl. Social', price: 10, valid: '30 days', featured: false },
+            ],
+            night: [
+                { vol: '5GB Night', price: 8, valid: '12am - 5am', featured: true },
+                { vol: '10GB Night', price: 12, valid: '12am - 5am', featured: false },
+            ],
+            corp: [
+                { vol: '50GB Corp', price: 100, valid: 'No Expiry', featured: false },
+                { vol: '100GB Corp', price: 180, valid: 'No Expiry', featured: true },
+                { vol: '200GB Corp', price: 350, valid: 'No Expiry', featured: false },
+            ]
+        };
+
+        // --- RENDER PRICING ---
+        function filterNetwork(network) {
+            const container = document.getElementById('pricing-container');
+            const data = packages[network];
+            
+            // Update tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            container.innerHTML = '';
+            
+            data.forEach(pkg => {
+                const card = document.createElement('div');
+                card.className = `price-card ${pkg.featured ? 'featured' : ''}`;
+                card.innerHTML = `
+                    <div class="pkg-name">${network.toUpperCase()} DATA</div>
+                    <div class="pkg-price">GH₵ ${pkg.price}<span>.00</span></div>
+                    <div class="pkg-validity">${pkg.valid}</div>
+                    <ul style="list-style:none; padding:0; margin-bottom:20px; color:var(--text-muted); font-size:0.9rem;">
+                        <li><i class="fas fa-check" style="color:#10b981; margin-right:5px;"></i> Fast Delivery</li>
+                        <li><i class="fas fa-check" style="color:#10b981; margin-right:5px;"></i> Secure Pay</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width:100%" onclick="openBuyModal('${pkg.vol}', ${pkg.price})">Buy Now</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize with MTN
+        window.addEventListener('load', () => {
+            // Manually trigger the first tab active state logic for init
+            const mtnData = packages['mtn'];
+            const container = document.getElementById('pricing-container');
+            container.innerHTML = '';
+            mtnData.forEach(pkg => {
+                const card = document.createElement('div');
+                card.className = `price-card ${pkg.featured ? 'featured' : ''}`;
+                card.innerHTML = `
+                    <div class="pkg-name">MTN DATA</div>
+                    <div class="pkg-price">GH₵ ${pkg.price}<span>.00</span></div>
+                    <div class="pkg-validity">${pkg.valid}</div>
+                    <ul style="list-style:none; padding:0; margin-bottom:20px; color:var(--text-muted); font-size:0.9rem;">
+                        <li><i class="fas fa-check" style="color:#10b981; margin-right:5px;"></i> Fast Delivery</li>
+                        <li><i class="fas fa-check" style="color:#10b981; margin-right:5px;"></i> Secure Pay</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width:100%" onclick="openBuyModal('${pkg.vol}', ${pkg.price})">Buy Now</button>
+                `;
+                container.appendChild(card);
+            });
+        });
+
+        // --- THEME TOGGLE ---
+        function toggleTheme() {
+            const body = document.body;
+            const current = body.getAttribute('data-theme');
+            const icon = document.querySelector('.theme-toggle i');
+            
+            if (current === 'light') {
+                body.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-sun';
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-moon';
+            }
+        }
+
+        // --- MODALS ---
+        function openLoginModal() {
+            document.getElementById('login-modal').style.display = 'flex';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+        function openBuyModal(vol, price) {
+            document.getElementById('modal-pkg-name').textContent = vol;
+            document.getElementById('modal-pkg-price').textContent = 'GH₵ ' + price + '.00';
+            document.getElementById('buy-modal').style.display = 'flex';
+        }
+        function scrollToPricing() {
+            document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- AUTH & NAV ---
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            
+            if (u === 'admin' && p === 'password12') {
+                enterDashboard('admin');
+            } else if (u === 'user' && p === 'user123') {
+                enterDashboard('user');
+            } else {
+                alert('Invalid Credentials!');
+            }
+        }
+
+        function enterDashboard(role) {
+            closeModal('login-modal');
+            document.getElementById('public-app').classList.add('hidden');
+            document.getElementById('dashboard-app').classList.remove('hidden');
+            document.getElementById('dashboard-app').style.display = 'flex';
+            
+            // Reset views
+            document.getElementById('admin-links').classList.add('hidden');
+            document.getElementById('user-links').classList.add('hidden');
+            document.getElementById('admin-view').style.display = 'none';
+            document.getElementById('user-view').style.display = 'none';
+
+            if (role === 'admin') {
+                document.getElementById('admin-links').classList.remove('hidden');
+                document.getElementById('admin-view').style.display = 'block';
+            } else {
+                document.getElementById('user-links').classList.remove('hidden');
+                document.getElementById('user-view').style.display = 'block';
+            }
+        }
+
+        function logout() {
+            document.getElementById('dashboard-app').style.display = 'none';
+            document.getElementById('dashboard-app').classList.add('hidden');
+            document.getElementById('public-app').classList.remove('hidden');
+        }
+
+        function backToHome() {
+            logout();
+            scrollToPricing();
+        }
+
+        // --- PURCHASE SIMULATION ---
+        function handlePurchase(e) {
+            e.preventDefault();
+            closeModal('buy-modal');
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, -10px)';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, 0)';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
